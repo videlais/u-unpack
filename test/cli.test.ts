@@ -20,9 +20,9 @@ describe('CLI Integration Tests', () => {
     cleanupTestFiles(testDir);
   });
 
-  const runCLI = (args: string[]): Promise<{ stdout: string; stderr: string; exitCode: number | null }> => {
+  const runCLI = (args: string[], cwd?: string): Promise<{ stdout: string; stderr: string; exitCode: number | null }> => {
     return new Promise((resolve) => {
-      const child = spawn('bun', ['src/index.ts', ...args]);
+      const child = spawn('bun', [path.join(__dirname, '../src/index.ts'), ...args], { cwd });
       let stdout = '';
       let stderr = '';
 
@@ -59,10 +59,11 @@ describe('CLI Integration Tests', () => {
     });
 
     it('should use current directory as default output', async () => {
-      const result = await runCLI([testPackage]);
+      const result = await runCLI([testPackage], testDir);
 
       expect(result.exitCode).toBe(0);
       expect(result.stdout).toContain('✓ Unity package unpacked successfully');
+      expect(fs.existsSync(path.join(testDir, 'Assets/Scripts/MyScript.cs'))).toBe(true);
     }, 10000);
   });
 

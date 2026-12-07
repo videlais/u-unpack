@@ -96,8 +96,12 @@ You can also use u-unpack in the browser:
 
 ## Development
 
-This project uses [Bun](https://bun.sh) as its runtime, package manager, and
-test runner.
+This project uses [Bun](https://bun.sh) for dependency management, development
+commands, and unit tests. Commit `bun.lock` when dependencies change; CI uses
+`bun install --frozen-lockfile`. The built CLI remains compatible with Node.js.
+
+Dependabot checks Bun dependencies for version updates. GitHub currently does
+not support Dependabot security updates for the Bun ecosystem.
 
 ### Build Commands
 

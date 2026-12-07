@@ -25,7 +25,7 @@
     "test:e2e:headed": "playwright test --headed",
     "test:all": "bun run test && bun run test:e2e",
     "lint": "eslint . --fix",
-    "clean": "rimraf test/integration-test-* src/integration-test-* guid1 guid2 Assets",
+    "clean": "rimraf test/integration-test-* src/integration-test-*",
     "all": "bun run lint && bun run build && bun run test && bun run clean"
   },
   "keywords": [
