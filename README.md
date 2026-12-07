@@ -103,6 +103,10 @@ commands, and unit tests. Commit `bun.lock` when dependencies change; CI uses
 Dependabot checks Bun dependencies for version updates. GitHub currently does
 not support Dependabot security updates for the Bun ecosystem.
 
+The CLI build uses the TypeScript 7 compiler. TypeScript 6 is installed under
+the `typescript` alias for tools that require the JavaScript compiler API,
+including typescript-eslint and ts-loader.
+
 ### Build Commands
 
 ```bash
