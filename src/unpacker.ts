@@ -146,7 +146,7 @@ export async function unpackUnityPackage(
     if (verbose) {
       console.error('Extraction failed:', error);
     }
-    throw new Error(`Failed to extract Unity package: ${error instanceof Error ? error.message : error}`);
+    throw new Error(`Failed to extract Unity package: ${error instanceof Error ? error.message : error}`, { cause: error });
   }
 }
 

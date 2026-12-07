@@ -132,6 +132,13 @@ describe('Unity Package Unpacker', () => {
     });
 
     describe('when handling errors', () => {
+      it('should preserve the underlying extraction error as the cause', async () => {
+        await expect(unpackUnityPackage(testFile, outputDir)).rejects.toMatchObject({
+          message: expect.stringContaining('Failed to extract Unity package'),
+          cause: expect.any(Error),
+        });
+      });
+
       it('should handle Error instances correctly', () => {
         const error = new Error('Test error');
         const message = error instanceof Error ? error.message : error;
