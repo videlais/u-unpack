@@ -1,4 +1,4 @@
-import pako from 'pako';
+import * as pako from 'pako';
 
 /**
  * Browser-compatible Unity Package unpacker
