@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'bun:test';
 import * as fs from 'fs';
 import * as path from 'path';
-import pako from 'pako';
+import * as pako from 'pako';
 import { unpackUnityPackageWeb } from '../src/web/unpacker-web';
 import { createMockUnityPackage, cleanupTestFiles, SAMPLE_UNITY_PACKAGE_STRUCTURE } from './test-helpers';
 
