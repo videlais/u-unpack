@@ -52,7 +52,7 @@
     "eslint": "^10.16.0",
     "html-webpack-plugin": "^5.6.8",
     "path-browserify": "^1.0.1",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.7",
     "stream-browserify": "^3.0.0",
     "ts-loader": "^9.6.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
